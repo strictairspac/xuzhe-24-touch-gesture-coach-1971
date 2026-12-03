@@ -2,12 +2,19 @@ import { Link } from 'react-router-dom'
 import { meta } from '../core/workspace'
 import { evaluate } from '../domain/analysis'
 import { scenarios } from '../domain/controls'
+import { effectiveTrace } from '../domain/segments'
 import { useWorkspace } from '../store'
 import PlotPanel from '../components/PlotPanel'
 
 export default function Overview() {
-  const { items, runs, handoffs } = useWorkspace()
-  const current = runs[0] || { result: evaluate(items, scenarios[0].values) }
+  const { items, runs, handoffs, patches, choices } = useWorkspace()
+  const current = runs[0] || (() => {
+    const prepared = items.map(item => {
+      const composed = effectiveTrace(item, patches, choices)
+      return composed ? { ...item, values: { ...item.values, trace: composed.text } } : item
+    })
+    return { result: evaluate(prepared, scenarios[0].values) }
+  })()
   return <main>
     <section className="hero">
       <div className="hero-copy">

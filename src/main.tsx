@@ -6,6 +6,7 @@ import Overview from './pages/Overview'
 import Records from './pages/Records'
 import Workbench from './pages/Workbench'
 import Handoff from './pages/Handoff'
+import Review from './pages/Review'
 import { applyTheme, routes } from './core/workspace'
 import '@fontsource/barlow/400.css'
 import '@fontsource/barlow/600.css'
@@ -13,12 +14,14 @@ import '@fontsource/ibm-plex-mono/600.css'
 import './styles/base.css'
 import './styles/layout.css'
 import './styles/results.css'
+import './styles/segments.css'
 
 const router = createBrowserRouter([{ element: <Shell />, children: [
   { path: routes[0], element: <Overview /> },
   { path: routes[1], element: <Records /> },
   { path: routes[2], element: <Workbench /> },
   { path: routes[3], element: <Handoff /> },
+  { path: '/review', element: <Review /> },
   { path: '*', element: <Navigate to="/" replace /> },
 ] }])
 

@@ -1,0 +1,117 @@
+:root {
+  --candidate-b: oklch(0.52 0.14 198);
+}
+html[data-dark=true] {
+  --candidate-b: oklch(0.78 0.11 198);
+}
+
+/* ---------- 圈定补画工作台 ---------- */
+.segment-sheet { width: min(100%, 660px); }
+.segment-subtitle { font-size: 13px; margin: 4px 0 0; color: var(--muted); }
+.segment-subtitle code, .conflict-head code {
+  font-family: var(--code); font-size: 0.9em; color: var(--accent);
+  background: var(--accent-soft); padding: 1px 5px; border-radius: 2px;
+}
+.segment-step { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 16px; display: grid; gap: 10px; }
+.segment-step:first-of-type { border-top: 0; padding-top: 0; margin-top: 14px; }
+.segment-step-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.segment-step-head h3 { margin: 0; }
+.segment-range-pad { aspect-ratio: 2.6; max-height: 235px; cursor: crosshair; touch-action: none; margin-bottom: 0; }
+.segment-draw-pad { aspect-ratio: 2.2; max-height: 245px; margin-bottom: 0; }
+.plot-diagram polyline.seg-range-base,
+.plot-diagram polyline.seg-original { stroke: var(--muted); stroke-dasharray: 6 5; stroke-width: 2; }
+.plot-diagram polyline.seg-range-selected { stroke: var(--accent); stroke-width: 4; }
+.segment-range-pad .seg-vertex { fill: var(--panel); stroke: var(--muted); stroke-width: 1; }
+.segment-range-pad .seg-range-handle { fill: var(--accent); stroke: var(--panel); stroke-width: 1.2; }
+.range-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.range-sliders input[type='range'] { min-height: 26px; height: 26px; padding: 0; border: 0; background: transparent; }
+.coach-field { max-width: 260px; }
+.coach-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.coach-chip { min-height: 32px; padding: 4px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 2px; font-size: 13px; }
+.coach-chip.is-active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.plot-diagram polyline.seg-draw-base { stroke: var(--muted); stroke-dasharray: 6 5; stroke-width: 2; }
+.plot-diagram polyline.seg-draw-guide { stroke: var(--accent); opacity: 0.32; stroke-width: 5; }
+.plot-diagram polyline.seg-draw-trail { stroke: var(--good); stroke-width: 3.5; }
+.segment-draw-actions { justify-content: space-between; margin-top: 2px; }
+.segment-submit-row { margin-top: 18px; }
+
+.patch-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.patch-row { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: center; border: 1px solid var(--line); background: var(--bg); padding: 8px 10px; }
+.patch-row .patch-mini { width: 100%; height: 96px; aspect-ratio: auto; max-height: none; margin: 0; }
+.patch-meta { display: grid; gap: 4px; min-width: 0; }
+.patch-meta strong { font-size: 14px; }
+.patch-meta small { font-size: 12px; color: var(--muted); }
+.plot-diagram.patch-mini { margin: 0; }
+.plot-diagram polyline.seg-original-mini { stroke: var(--muted); stroke-dasharray: 4 3; stroke-width: 2; }
+.plot-diagram polyline.seg-mini-range { stroke: var(--accent); opacity: 0.35; stroke-width: 4; }
+.plot-diagram polyline.seg-mini-patch { stroke: var(--accent); stroke-width: 3; }
+.plot-diagram.effective-plot { width: min(100%, 380px); aspect-ratio: 1 / 1; height: auto; max-height: none; margin-bottom: 0; }
+.plot-diagram polyline.seg-effective { stroke: var(--good); stroke-width: 3; }
+
+/* ---------- 记录页路段单元格 ---------- */
+.segment-cell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.seg-count-pill { font-size: 11px; color: var(--muted); font-family: var(--code); white-space: nowrap; }
+.seg-count-pill.has-pending { color: var(--warn); font-weight: 600; }
+
+/* ---------- 复核页面 ---------- */
+.segment-review { margin-bottom: 20px; }
+#segment-review { scroll-margin-top: 18px; }
+.segment-review-head { align-items: flex-start; justify-content: space-between; gap: 16px; }
+.segment-review-head h2 { margin-bottom: 6px; }
+.segment-review-head p { max-width: 72ch; margin-bottom: 0; font-size: 14px; }
+.conflict-list { display: grid; gap: 18px; margin-top: 16px; }
+.conflict-card { border: 1px solid var(--line); background: var(--bg); display: grid; gap: 12px; padding: clamp(14px, 2vw, 22px); }
+.conflict-card.is-pending { border-left: 4px solid var(--warn); }
+.conflict-card.is-resolved { border-left: 4px solid var(--good); }
+.conflict-head { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+.conflict-head h3 { margin-bottom: 4px; font-size: 17px; }
+.conflict-head p { font-size: 13px; margin: 0; }
+.plot-diagram.conflict-plot { width: min(100%, 440px); aspect-ratio: 1 / 1; height: auto; max-height: none; margin: 0 auto; background: var(--panel); }
+.plot-diagram polyline.seg-pending-zone { stroke: var(--warn); stroke-width: 4.5; }
+.seg-pending-handle { fill: var(--warn); }
+.plot-diagram polyline.seg-candidate-a { stroke: var(--accent); stroke-width: 3.2; }
+.plot-diagram polyline.seg-candidate-b { stroke: var(--candidate-b); stroke-width: 3.2; }
+.candidate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.candidate-choice { display: grid; gap: 8px; text-align: left; padding: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 3px; }
+.candidate-choice:hover:enabled { border-color: var(--accent); }
+.candidate-choice.candidate-a.is-chosen { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.candidate-choice.candidate-b.is-chosen { border-color: var(--candidate-b); box-shadow: inset 0 0 0 1px var(--candidate-b); background: color-mix(in oklch, var(--candidate-b) 12%, var(--panel)); }
+.candidate-choice:disabled { opacity: 0.6; }
+.candidate-head { display: grid; gap: 2px; }
+.candidate-head strong { font-size: 14px; }
+.candidate-head small { font-size: 12px; color: var(--muted); }
+.candidate-choice .patch-mini { width: 170px; height: 170px; max-width: 100%; aspect-ratio: auto; max-height: none; margin: 0 auto; }
+.candidate-action { font-weight: 600; font-size: 13px; color: var(--accent); }
+.candidate-b .candidate-action { color: var(--candidate-b); }
+.choice-note { font-size: 13px; margin: 0; color: var(--good); }
+.conflict-studio-link { font-size: 13px; justify-self: start; }
+
+/* ---------- 签发闸门 ---------- */
+.gate-banner { border: 1px solid var(--line); padding: 12px 14px; margin: 12px 0; display: grid; gap: 6px; border-radius: 3px; }
+.gate-banner strong { font-size: 15px; }
+.gate-banner p { font-size: 13px; margin: 0; }
+.gate-blocked { background: color-mix(in oklch, var(--warn) 12%, var(--panel)); border-color: color-mix(in oklch, var(--warn) 45%, var(--line)); }
+.gate-stale { background: color-mix(in oklch, var(--warn) 8%, var(--panel)); border-color: color-mix(in oklch, var(--warn) 40%, var(--line)); }
+.gate-banner .app-button { justify-self: start; margin-top: 4px; }
+.notice-ok { color: var(--good); font-size: 14px; margin: 10px 0 0; }
+.run-flag-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 5px; }
+
+/* ---------- 已签凭证冻结轨迹 ---------- */
+.signed-traces { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.signed-traces h3 { margin-bottom: 4px; }
+.signed-traces-hint { font-size: 12px; margin-bottom: 10px; }
+.signed-trace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.signed-trace-card { margin: 0; border: 1px solid var(--line); background: var(--bg); padding: 8px; min-width: 0; }
+.signed-trace-card figcaption { font-size: 12px; font-weight: 600; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.signed-trace-svg { width: 100%; aspect-ratio: 1 / 1; height: auto; max-height: none; margin: 0; }
+.plot-diagram polyline.seg-signed-trace { stroke: var(--good); stroke-width: 3; }
+
+/* ---------- 独立复核页 ---------- */
+.review-handoff-link { margin-top: 18px; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .candidate-grid { grid-template-columns: minmax(0, 1fr); }
+  .range-sliders { grid-template-columns: minmax(0, 1fr); }
+  .patch-row { grid-template-columns: 96px minmax(0, 1fr); }
+  .conflict-head { flex-direction: column; }
+}
